@@ -30,27 +30,89 @@ module Controller(
     end
 
 
-
+    always_comb begin
         cp = 0; ep = 0; lm_n = 1; ce_n = 1;
          li_n = 1; ei_n = 1; la_n = 1; ea = 0; 
          su = 0; eu = 0; lb_n = 1; lo_n = 1;
         case (current_state)
             T1: begin
-                ep = 1 ; // program counter
-                lm_n = 0; //Load MAR activ
-            end
+                    ep = 1 ; // program counter
+                    lm_n = 0; //Load MAR activ
+                end
             
             T2: begin
-                cp = 1; // counter increment
-            end
+                    cp = 1; // counter increment
+                end
             
             T3: begin
-                ce_n = 0; //ram comunica cu bus on
-                li_n = 0; //load instruction register
+                    ce_n = 0; //ram comunica cu bus on
+                    li_n = 0; //load instruction register
+                 end
+            T4: begin 
+                case(opcode)
+                begin
+                    4'b0000: 
+                    begin // LDA
+                        lm_n = 0;//incarcam ram cu instructiunea;
+                        ei_n = 0;//punem pe bus instructiunea pentru ram 
+                    end  
+                    4'b0001:
+                    begin // ADD
+                        lm_n = 0;//incarcam ram cu instructiunea;
+                        ei_n = 0;//punem pe bus instructiunea pentru ram 
+                    end   
+                    4'b0010:
+                    begin // ADD
+                        lm_n = 0;//incarcam ram cu instructiunea;
+                        ei_n = 0;//punem pe bus instructiunea pentru ram 
+                    end  
+                end
+                endcase
+                end
+            T5: begin 
+                case(opcode)
+                begin
+                    4'b0000:
+                    begin
+                        la_n = 0; // load accumulator A
+                        ce_n = 0; // ram comunica cu busul ca sa ii dea load lui A
                     end
+                    4'b0001:
+                    begin
+                        ce_n = 0;
+                        lb_n = 0;
+                    end
+                    4'b0010:
+                    begin
+                        ce_n = 0;
+                        lb_n = 0;
+                    end
+                end
+                endcase
+                 end
+            T6 :begin 
+                case(opcode)
+                begin
+                    4'b0000:begin end
+                    4'b0001:
+                    begin 
+                        la_n = 0;
+                        eu = 1 ; //enable alu
+                        su = 0; 
+                    end
+                    4'b0010:
+                    begin 
+                        la_n = 0;
+                        eu = 1 ; //enable alu
+                        su = 1; //sub
+                    end               
+                end
+
+                endcase                
+                end
             
             // Stările T4, T5, T6 le lăsăm goale deocamdată. Acolo intră Opcode-ul în joc!
         endcase
-    
+    end
 
 endmodule
