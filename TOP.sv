@@ -1,15 +1,10 @@
 module TOP(
-    // 1. Ce vine din exteriorul "carcasei"
     input  logic       clk,
     input  logic       rst_n,
     
-    // 2. Ce iese din "carcasă" către ochii utilizatorului
     output logic [7:0] out_display 
 );
 
-    // ==========================================
-    // AICI DECLARĂM "CABLAJUL" INTERN
-    // ==========================================
     
     // Firele de control (Cuvântul de control de 12 biți)
     logic cp, ep, lm_n, ce_n, li_n, ei_n, la_n, ea, su, eu, lb_n, lo_n;
@@ -22,11 +17,6 @@ module TOP(
     logic [3:0] mar_to_ram_wire; 
     logic [7:0] alu_out_A;
     logic [7:0] alu_out_B;
-
-    
-    // ==========================================
-    // AICI VOM ADUCE MODULELE ȘI LE VOM MUFA (Instanțiere)
-    // ==========================================
 
 
     ProgramCounter Program_counter(
