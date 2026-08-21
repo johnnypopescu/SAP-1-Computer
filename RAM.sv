@@ -27,7 +27,6 @@ module Ram (
         ram_array[15] = 8'b0000_0000; 
     end
 
-
     assign bus_w = (!ce_n) ? ram_array[address] : 8'hzz;
 
 endmodule
