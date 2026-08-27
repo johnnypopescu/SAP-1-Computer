@@ -10,7 +10,7 @@ module TOP(
     logic cp, ep, lm_n, ce_n, li_n, ei_n, la_n, ea, su, eu, lb_n, lo_n;
     
     // Magistrala principală de 8 biți
-    logic [7:0] bus_w;
+    wire [7:0] bus_w;
     
     // Alte cabluri private
     logic [3:0] opcode_wire;
