@@ -58,8 +58,8 @@ module Controller(
                 
                     4'b0000: 
                     begin // LDA
-                        lm_n = 0;//incarcam ram cu instructiunea;
-                        ei_n = 0;//punem pe bus instructiunea pentru ram 
+                        lm_n = 0;// încărcăm MAR cu adresa din IR
+                        ei_n = 0;// punem adresa (IR[3:0]) pe bus, pentru MAR
                     end  
                     4'b0001:
                     begin // ADD
@@ -67,7 +67,7 @@ module Controller(
                         ei_n = 0;//punem pe bus instructiunea pentru ram 
                     end   
                     4'b0010:
-                    begin // ADD
+                    begin //sub
                         lm_n = 0;//incarcam ram cu instructiunea;
                         ei_n = 0;//punem pe bus instructiunea pentru ram 
                     end  
