@@ -5,11 +5,13 @@ module TOP_tb;
     logic clk;
     logic rst_n;
     logic [7:0] out_display;
+    logic hlt;
 
     TOP dut (
         .clk(clk),
         .rst_n(rst_n),
-        .out_display(out_display)
+        .out_display(out_display),
+        .hlt(hlt)
     );
 
  initial begin

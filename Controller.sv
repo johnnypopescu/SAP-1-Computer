@@ -2,7 +2,7 @@ module Controller(
     input  logic       clk,
     input  logic       rst_n,
     input  logic [3:0] opcode, // Cei 4 biți din IR gen cei mai semnificativi
-    
+    output logic       hlt,    // Semnal de oprire a procesorului
     // Toate firele (Word-ul de control de 12 biți)
     output logic       cp, ep, lm_n, ce_n, li_n, ei_n, la_n, ea, su, eu, lb_n, lo_n
 );
@@ -12,8 +12,13 @@ module Controller(
     state_t current_state, next_state;
 
     always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) hlt <= 1'b0;
+    else if (current_state == T4 && opcode == 4'b1111) hlt <= 1'b1;//ca sa se opreasca in caz ca opcode-ul este 1111
+     end
+
+    always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) current_state <= T1;
-        else        current_state <= next_state;
+        else   if(!hlt)     current_state <= next_state;
     end
 
     // 2. Logica pentru starea următoare

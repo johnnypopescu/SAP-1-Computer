@@ -1,11 +1,10 @@
 module TOP(
     input  logic       clk,
     input  logic       rst_n,
-    
+    output logic       hlt,
     output logic [7:0] out_display 
 );
 
-    
     // Firele de control (Cuvântul de control de 12 biți)
     logic cp, ep, lm_n, ce_n, li_n, ei_n, la_n, ea, su, eu, lb_n, lo_n;
     
@@ -93,7 +92,8 @@ module TOP(
         .su(su), 
         .eu(eu), 
         .lb_n(lb_n), 
-        .lo_n(lo_n)
+        .lo_n(lo_n),
+        .hlt(hlt)
     );
 
     OutputRegister Output_Register(
