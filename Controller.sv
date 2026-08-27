@@ -50,7 +50,7 @@ module Controller(
                  end
             T4: begin 
                 case(opcode)
-                begin
+                
                     4'b0000: 
                     begin // LDA
                         lm_n = 0;//incarcam ram cu instructiunea;
@@ -66,12 +66,17 @@ module Controller(
                         lm_n = 0;//incarcam ram cu instructiunea;
                         ei_n = 0;//punem pe bus instructiunea pentru ram 
                     end  
-                end
+                    4'b1110:
+                    begin // output
+                        ea = 1;
+                        lo_n = 0; 
+                    end  
+                
                 endcase
                 end
             T5: begin 
                 case(opcode)
-                begin
+                
                     4'b0000:
                     begin
                         la_n = 0; // load accumulator A
@@ -87,12 +92,12 @@ module Controller(
                         ce_n = 0;
                         lb_n = 0;
                     end
-                end
+                
                 endcase
                  end
             T6 :begin 
                 case(opcode)
-                begin
+                
                     4'b0000:begin end
                     4'b0001:
                     begin 
@@ -106,7 +111,7 @@ module Controller(
                         eu = 1 ; //enable alu
                         su = 1; //sub
                     end               
-                end
+                
 
                 endcase                
                 end

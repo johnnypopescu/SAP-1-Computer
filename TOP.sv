@@ -45,7 +45,7 @@ module TOP(
             .alu_out(alu_out_B)   
     );
 
-    AdderSubtractor ALU(
+    AdderSubstractor ALU(
             .su(su),
             .eu(eu),
             .reg_a(alu_out_A),
@@ -61,7 +61,7 @@ module TOP(
             .mar_to_ram(mar_to_ram_wire)
     );
 
-    RAM RAM(
+    Ram RAM(
             .ce_n(ce_n), 
             .address(mar_to_ram_wire), 
             .bus_w(bus_w)    
@@ -101,7 +101,7 @@ module TOP(
         .rst_n(rst_n),
         .lo_n(lo_n),     
         .bus_read(bus_w), 
-        .out_display(out_display)   
+        .out_data(out_display)   
     );
 
 

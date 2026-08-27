@@ -24,7 +24,7 @@ module TOP_tb;
         rst_n = 1;
         
 
-        #500;
+        #960;
         
         $finish;
     end
