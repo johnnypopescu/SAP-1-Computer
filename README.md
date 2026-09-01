@@ -72,10 +72,7 @@ vvp sim
 
 (or the equivalent in Vivado/ModelSim — open `TOP_tb.sv` as the simulation top)
 
-## Known issues
 
-- **`bus_w` needs to be declared as `wire`, not `logic`, in `TOP.sv`.** Currently several modules (PC, Accumulator, ALU, RAM) drive the same bus as outputs, and `logic` only allows a single driver → compile error ("multiple drivers"/"illegal output port connection"). Fix: `wire [7:0] bus_w;` instead of `logic [7:0] bus_w;`.
-- **HLT doesn't actually stop the machine yet** — see the proposed fix above / TODO in `Controller.sv`.
 
 ## TODO / ideas for extension
 
