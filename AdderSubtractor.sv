@@ -4,7 +4,7 @@ module AdderSubstractor (
     input  logic                eu, //en alu
     input  logic   [7:0]     reg_a,
     input  logic   [7:0]     reg_b,
-    output logic   [7:0] bus_write
+    output wire    [7:0] bus_write
 
 );
 

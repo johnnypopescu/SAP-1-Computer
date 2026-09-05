@@ -63,14 +63,14 @@ module Controller(
                     end  
                     4'b0001:
                     begin // ADD
-                        lm_n = 0;//incarcam ram cu instructiunea;
-                        ei_n = 0;//punem pe bus instructiunea pentru ram 
-                    end   
+                        lm_n = 0;// încărcăm MAR cu adresa din IR
+                        ei_n = 0;// punem adresa (IR[3:0]) pe bus, pentru MAR
+                    end
                     4'b0010:
                     begin //sub
-                        lm_n = 0;//incarcam ram cu instructiunea;
-                        ei_n = 0;//punem pe bus instructiunea pentru ram 
-                    end  
+                        lm_n = 0;// încărcăm MAR cu adresa din IR
+                        ei_n = 0;// punem adresa (IR[3:0]) pe bus, pentru MAR
+                    end
                     4'b1110:
                     begin // output
                         ea = 1;

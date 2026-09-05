@@ -2,7 +2,7 @@
 
 Implementation of an educational **SAP-1** (Simple-As-Possible, stage 1) computer, based on the architecture described in *Digital Computer Electronics* (Malvino), written in SystemVerilog.
 
-> ⚠️ Work in progress — see the [Known issues](#known-issues) section below.
+> ⚠️ Work in progress — see the "TODO / ideas for extension" section below.
 
 ## Architecture
 
@@ -53,7 +53,7 @@ Instruction format: `[opcode 4 bits][address 4 bits]`
 | `0001` | ADD addr | A ← A + RAM[addr] |
 | `0010` | SUB addr | A ← A − RAM[addr] |
 | `1110` | OUT      | OUT ← A |
-| `1111` | HLT      | Halts execution *(see below)* |
+| `1111` | HLT      | Halts execution |
 
 ## Execution cycle (T1–T6)
 
@@ -72,11 +72,10 @@ vvp sim
 
 (or the equivalent in Vivado/ModelSim — open `TOP_tb.sv` as the simulation top)
 
-
+With the preloaded program in `RAM.sv` (`LDA 9`, `ADD 10`, `ADD 11`, `SUB 12`, `OUT`, `HLT` → 16 + 20 + 24 − 32), the expected result is **`out_display = 28` (`0x1C`)**, after which `hlt` stays asserted for the rest of the simulation.
 
 ## TODO / ideas for extension
 
-- [ ] Full HLT implementation
 - [ ] Zero/Carry flags + conditional instructions (JZ, JC)
 - [ ] Unconditional JMP
 - [ ] ADI (add immediate)

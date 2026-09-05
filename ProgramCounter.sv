@@ -4,7 +4,7 @@ input       logic                          cp,
 input       logic                       clk_n,
 input       logic                       rst_n,               
 input       logic                          ep, // enable pc pentru output  sa comunice cu busul
-output      logic   [7:0]              bus_w
+output      wire    [7:0]              bus_w
 );
 
 logic       [3:0]       count;

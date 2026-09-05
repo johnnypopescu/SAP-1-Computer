@@ -1,14 +1,14 @@
 module Ram (
     input  logic       ce_n,    // Chip enable, activ pe 0 
     input  logic [3:0] address, // Adresa (vine de la MAR)
-    output logic [7:0] bus_w    // Ieșirea spre magistrală
+    output wire  [7:0] bus_w    // Ieșirea spre magistrală
 );
 
  
     logic [7:0] ram_array [0:15];
 
     initial begin 
-        // ultimii biti sunt pentru instructiune , primii  4biti sunt pentru adresa de date
+        // primii 4 biti (MSB) sunt pentru instructiune (opcode), ultimii 4 biti (LSB) sunt pentru adresa de date
         ram_array[0]  = 8'b0000_1001; // LDA 9
         ram_array[1]  = 8'b0001_1010; // ADD 10
         ram_array[2]  = 8'b0001_1011; // ADD 11
