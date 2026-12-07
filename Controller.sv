@@ -120,8 +120,6 @@ module Controller(
 
                 endcase                
                 end
-            
-            // Stările T4, T5, T6 le lăsăm goale deocamdată. Acolo intră Opcode-ul în joc!
         endcase
     end
 
