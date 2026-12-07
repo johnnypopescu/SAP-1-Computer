@@ -2,8 +2,6 @@
 
 Implementation of an educational **SAP-1** (Simple-As-Possible, stage 1) computer, based on the architecture described in *Digital Computer Electronics* (Malvino), written in SystemVerilog.
 
-> ⚠️ Work in progress — see the "TODO / ideas for extension" section below.
-
 ## Architecture
 
 The machine is built around a **shared 8-bit bus**, with each component connecting to it through a tri-state buffer (`z` when not active). Components:
@@ -74,7 +72,7 @@ vvp sim
 
 With the preloaded program in `RAM.sv` (`LDA 9`, `ADD 10`, `ADD 11`, `SUB 12`, `OUT`, `HLT` → 16 + 20 + 24 − 32), the expected result is **`out_display = 28` (`0x1C`)**, after which `hlt` stays asserted for the rest of the simulation.
 
-## TODO / ideas for extension
+## Future extensions
 
 - [ ] Zero/Carry flags + conditional instructions (JZ, JC)
 - [ ] Unconditional JMP
@@ -83,4 +81,4 @@ With the preloaded program in `RAM.sv` (`LDA 9`, `ADD 10`, `ADD 11`, `SUB 12`, `
 
 ## References
 
-- Albert Paul Malvino — *Digital Computer Electronics* (included in the repo)
+- Albert Paul Malvino — *Digital Computer Electronics*
